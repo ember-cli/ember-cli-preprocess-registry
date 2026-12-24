@@ -1,6 +1,6 @@
-'use strict';
+import { createDebug } from 'obug';
 
-const debug = require('debug')('ember-cli:registry');
+const debug = createDebug('ember-cli:registry');
 
 class Registry {
   constructor() {
@@ -70,4 +70,4 @@ class Registry {
   }
 }
 
-module.exports = Registry;
+export default Registry;

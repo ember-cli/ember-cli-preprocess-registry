@@ -1,9 +1,8 @@
-'use strict';
+import assert from 'node:assert/strict';
+import { describe, it, beforeEach } from 'node:test';
+import PluginRegistry from '../../index.js';
 
-const expect = require('chai').expect;
-const PluginRegistry = require('../../');
-
-let pkg, registry, app;
+let registry, app;
 
 describe('Plugin Loader', function() {
   let fakeSass1, fakeSass2;
@@ -23,16 +22,16 @@ describe('Plugin Loader', function() {
   it('returns array of one plugin when only one', function() {
     let plugins = registry.load('other-type');
 
-    expect(plugins.length).to.equal(1);
-    expect(plugins[0].name).to.equal('other-thing-1');
+    assert.equal(plugins.length, 1);
+    assert.equal(plugins[0].name, 'other-thing-1');
   });
 
   it('returns the correct list of plugins when there are more than one', function() {
     let plugins = registry.load('css');
 
-    expect(plugins.length).to.equal(2);
-    expect(plugins[0].name).to.equal('fake-sass-1');
-    expect(plugins[1].name).to.equal('fake-sass-2');
+    assert.equal(plugins.length, 2);
+    assert.equal(plugins[0].name, 'fake-sass-1');
+    assert.equal(plugins[1].name, 'fake-sass-2');
   });
 
   it('returns plugin of the correct type', function() {
@@ -40,21 +39,21 @@ describe('Plugin Loader', function() {
     registry.add('js', coffeePlugin);
     let plugins = registry.load('js');
 
-    expect(plugins.length).to.equal(1);
-    expect(plugins[0]).to.equal(coffeePlugin);
+    assert.equal(plugins.length, 1);
+    assert.equal(plugins[0], coffeePlugin);
   });
 
   it('returns null when no plugin available for type', function() {
     let plugins = registry.load('blah');
-    expect(plugins.length).to.equal(0);
+    assert.equal(plugins.length, 0);
   });
 
   it('can specify multiple extensions', function() {
     let plugins = registry.load('css');
     let plugin = plugins[0];
 
-    expect(plugin.ext[0]).to.equal('scss');
-    expect(plugin.ext[1]).to.equal('sass');
+    assert.equal(plugin.ext[0], 'scss');
+    assert.equal(plugin.ext[1], 'sass');
   });
 
   it('adds a plugin', function() {
@@ -63,7 +62,7 @@ describe('Plugin Loader', function() {
     registry.add('js', randomPlugin);
     let registered = registry.load('js');
 
-    expect(registered[0]).to.equal(randomPlugin);
+    assert.equal(registered[0], randomPlugin);
   });
 
   describe('extensionsForType', function() {
@@ -71,27 +70,27 @@ describe('Plugin Loader', function() {
 
       let extensions = registry.extensionsForType('css');
 
-      expect(extensions).to.deep.equal(['css', 'scss', 'sass']);
+      assert.deepEqual(extensions, ['css', 'scss', 'sass']);
     });
 
     it('can handle mixed array and non-array extensions', function() {
       registry.add('css', { name: 'broccoli-foo', ext: 'foo' });
       let extensions = registry.extensionsForType('css');
 
-      expect(extensions).to.deep.equal(['css', 'scss', 'sass', 'foo']);
+      assert.deepEqual(extensions, ['css', 'scss', 'sass', 'foo']);
     });
 
     it('will removed non defined extensions from list', function() {
       registry.add('css', { name: 'broccoli-foo' });
       let extensions = registry.extensionsForType('css');
 
-      expect(extensions).to.deep.equal(['css', 'scss', 'sass']);
+      assert.deepEqual(extensions, ['css', 'scss', 'sass']);
     });
   });
 
   describe('adds a plugin directly if it is provided', function() {
     it('returns an empty array if called on an unknown type', function() {
-      expect(registry.registeredForType('foo')).to.deep.equal([]);
+      assert.deepEqual(registry.registeredForType('foo'), []);
     });
 
     it('returns the current array if type is found', function() {
@@ -99,7 +98,7 @@ describe('Plugin Loader', function() {
 
       registry.registry['foo'] = fooArray;
 
-      expect(registry.registeredForType('foo')).to.deep.equal(fooArray);
+      assert.deepEqual(registry.registeredForType('foo'), fooArray);
     });
   });
 
@@ -107,16 +106,16 @@ describe('Plugin Loader', function() {
     registry.remove('css', fakeSass1);
 
     let plugins = registry.load('css');
-    expect(plugins.length).to.equal(1);
-    expect(plugins[0]).to.equal(fakeSass2);
+    assert.equal(plugins.length, 1);
+    assert.equal(plugins[0], fakeSass2);
   });
 
   it('allows removal of a specified plugin by name', function() {
     registry.remove('css', 'fake-sass-2');
 
     let plugins = registry.load('css');
-    expect(plugins.length).to.equal(1);
-    expect(plugins[0]).to.equal(fakeSass1);
+    assert.equal(plugins.length, 1);
+    assert.equal(plugins[0], fakeSass1);
   });
 
   it('allows removal of plugin added as instantiated objects', function() {
@@ -126,12 +125,12 @@ describe('Plugin Loader', function() {
     registry.add('foo', randomPlugin);
 
     plugins = registry.load('foo');
-    expect(plugins[0]).to.equal(randomPlugin); // precondition
+    assert.equal(plugins[0], randomPlugin); // precondition
 
     registry.remove('foo', randomPlugin);
 
     plugins = registry.load('foo');
-    expect(plugins.length).to.equal(0);
+    assert.equal(plugins.length, 0);
   });
 
   it('an unfound item does not affect the registered list', function() {
@@ -145,16 +144,16 @@ describe('Plugin Loader', function() {
 
     plugins = registry.load('foo');
 
-    expect(plugins).to.deep.eql([blah, blammo]); // precondition
+    assert.deepEqual(plugins, [blah, blammo]); // precondition
 
     registry.remove('foo', { name: 'whatever' });
     plugins = registry.load('foo');
 
-    expect(plugins).to.deep.eql([blah, blammo]);
+    assert.deepEqual(plugins, [blah, blammo]);
 
     registry.remove('foo', 'blah-zorz');
     plugins = registry.load('foo');
 
-    expect(plugins).to.eql([blammo]);
+    assert.deepEqual(plugins, [blammo]);
   });
 });

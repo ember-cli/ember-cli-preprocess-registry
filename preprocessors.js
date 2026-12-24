@@ -1,8 +1,9 @@
-'use strict';
+import path from 'node:path';
+import { createDebug } from 'obug';
 
-const path = require('path');
-const Registry = require('./');
-const debug = require('debug')('ember-cli:preprocessors');
+import Registry from './index.js';
+
+const debug = createDebug('ember-cli:preprocessors');
 
 /**
   Invokes the `setupRegistryForEachAddon('parent', registry)` hook for each of the parent objects addons.
@@ -37,7 +38,7 @@ function setupRegistryForEachAddon(registry, parent) {
   @method setupRegistry
   @param {Addon|EmberApp}
 */
-module.exports.setupRegistry = function(appOrAddon) {
+export function setupRegistry(appOrAddon) {
   let registry = appOrAddon.registry;
   if (appOrAddon.setupPreprocessorRegistry) {
     appOrAddon.setupPreprocessorRegistry('self', registry);
@@ -52,7 +53,7 @@ module.exports.setupRegistry = function(appOrAddon) {
   @private
   @method defaultRegistry
 */
-module.exports.defaultRegistry = function() {
+export function defaultRegistry() {
   let registry = new Registry();
 
   return registry;
@@ -75,7 +76,7 @@ module.exports.defaultRegistry = function() {
   @param {String} type the type to compare with
   @param {Object} registryOwner the object whose registry we should search
 */
-module.exports.isType = function(file, type, registryOwner) {
+export function isType(file, type, registryOwner) {
   let extension = path.extname(file).replace('.', '');
 
   if (extension === type) { return true; }
@@ -85,7 +86,7 @@ module.exports.isType = function(file, type, registryOwner) {
   }
 };
 
-module.exports.preprocessMinifyCss = function(tree, options) {
+export function preprocessMinifyCss(tree, options) {
   let plugins = options.registry.load('minify-css');
 
   if (plugins.length > 1) {
@@ -95,7 +96,7 @@ module.exports.preprocessMinifyCss = function(tree, options) {
   return processPlugins(plugins, arguments);
 };
 
-module.exports.preprocessCss = function(tree, inputPath, outputPath, options) {
+export function preprocessCss(tree, inputPath, outputPath, options) {
   let plugins = options.registry.load('css');
 
   if (plugins.length === 0) {
@@ -124,7 +125,7 @@ module.exports.preprocessCss = function(tree, inputPath, outputPath, options) {
   return processPlugins(plugins, arguments);
 };
 
-module.exports.preprocessTemplates = function(/* tree */) {
+export function preprocessTemplates(/* tree */) {
   let options = arguments[arguments.length - 1];
   let plugins = options.registry.load('template');
 
@@ -137,7 +138,7 @@ module.exports.preprocessTemplates = function(/* tree */) {
   return processPlugins(plugins, arguments);
 };
 
-module.exports.preprocessJs = function(/* tree, inputPath, outputPath, options */) {
+export function preprocessJs(/* tree, inputPath, outputPath, options */) {
   let options = arguments[arguments.length - 1];
   let plugins = options.registry.load('js');
   let tree = arguments[0];
