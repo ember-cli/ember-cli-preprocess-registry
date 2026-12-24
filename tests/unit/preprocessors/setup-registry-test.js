@@ -1,7 +1,6 @@
-'use strict';
-
-const expect = require('chai').expect;
-const p = require('../../../preprocessors');
+import assert from 'node:assert/strict';
+import { describe, it, beforeEach } from 'node:test';
+import { setupRegistry } from '../../../preprocessors.js';
 
 describe('setupRegistry', function() {
   let setupPreprocessorRegistryCalled, fakeAddon;
@@ -23,19 +22,19 @@ describe('setupRegistry', function() {
   });
 
   it('calls setupPreprocessorRegistry on the provided argument if present', function() {
-    p.setupRegistry(fakeAddon);
+    setupRegistry(fakeAddon);
 
-    expect(setupPreprocessorRegistryCalled.length).to.equal(1);
-    expect(setupPreprocessorRegistryCalled[0][0]).to.equal('self');
-    expect(setupPreprocessorRegistryCalled[0][1]).to.equal(fakeAddon.registry);
+    assert.equal(setupPreprocessorRegistryCalled.length, 1);
+    assert.equal(setupPreprocessorRegistryCalled[0][0], 'self');
+    assert.equal(setupPreprocessorRegistryCalled[0][1], fakeAddon.registry);
   });
 
   it('does not error if addon does not have `addons` property', function() {
     delete fakeAddon.addons;
 
-    p.setupRegistry(fakeAddon);
+    setupRegistry(fakeAddon);
 
-    expect(setupPreprocessorRegistryCalled.length).to.equal(1);
+    assert.equal(setupPreprocessorRegistryCalled.length, 1);
   });
 
   describe('with nested addons', function() {
@@ -56,14 +55,14 @@ describe('setupRegistry', function() {
         { setupPreprocessorRegistry: setupPreprocessorRegistryShared },
       ];
 
-      p.setupRegistry(fakeAddon);
+      setupRegistry(fakeAddon);
 
-      expect(setupPreprocessorRegistryCalled.length).to.equal(1);
-      expect(nestedSetupPreprocessorRegistryCalls.length).to.equal(3);
+      assert.equal(setupPreprocessorRegistryCalled.length, 1);
+      assert.equal(nestedSetupPreprocessorRegistryCalls.length, 3);
 
       nestedSetupPreprocessorRegistryCalls.forEach(function(item) {
-        expect(item[0]).to.equal('parent');
-        expect(item[1]).to.equal(fakeAddon.registry);
+        assert.equal(item[0], 'parent');
+        assert.equal(item[1], fakeAddon.registry);
       });
     });
 
@@ -74,13 +73,13 @@ describe('setupRegistry', function() {
         { },
       ];
 
-      p.setupRegistry(fakeAddon);
+      setupRegistry(fakeAddon);
 
-      expect(nestedSetupPreprocessorRegistryCalls.length).to.equal(1);
+      assert.equal(nestedSetupPreprocessorRegistryCalls.length, 1);
 
       nestedSetupPreprocessorRegistryCalls.forEach(function(item) {
-        expect(item[0]).to.equal('parent');
-        expect(item[1]).to.equal(fakeAddon.registry);
+        assert.equal(item[0], 'parent');
+        assert.equal(item[1], fakeAddon.registry);
       });
     });
   });

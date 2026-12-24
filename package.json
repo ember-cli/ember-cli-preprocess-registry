@@ -12,30 +12,26 @@
   },
   "license": "MIT",
   "author": "ember-cli Contributors",
-  "main": "index.js",
+  "packageManager": "pnpm@10.28.2",
+  "type": "module",
+  "exports": "./index.js",
   "files": [
     "index.js",
-    "preprocessors.js",
-    "lib"
+    "preprocessors.js"
   ],
   "scripts": {
-    "lint": "mocha tests/unit/lint-test.js",
-    "test": "mocha tests/**/*"
+    "test": "node --test"
   },
   "dependencies": {
-    "broccoli-funnel": "^3.0.8",
-    "debug": "^4.3.2"
+    "broccoli-funnel": "^4.0.0",
+    "obug": "^3.0.0"
   },
   "devDependencies": {
-    "@release-it-plugins/lerna-changelog": "^5.0.0",
-    "chai": "^4.3.4",
-    "eslint-plugin-chai-expect": "^2.0.1",
-    "mocha": "^6.2.2",
-    "mocha-eslint": "^5.0.0",
-    "release-it": "^15.5.0"
+    "@release-it-plugins/lerna-changelog": "^9.0.0",
+    "release-it": "21.3.0"
   },
   "engines": {
-    "node": "16.* || >= 18"
+    "node": ">= 22.22.0"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org"

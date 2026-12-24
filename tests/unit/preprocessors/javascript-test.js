@@ -1,7 +1,6 @@
-'use strict';
-
-const expect = require('chai').expect;
-const preprocessJs = require('../../../preprocessors').preprocessJs;
+import assert from 'node:assert/strict';
+import { describe, it, beforeEach } from 'node:test';
+import { preprocessJs } from '../../../preprocessors.js';
 
 let registry, plugins;
 
@@ -36,7 +35,7 @@ describe('preprocessJs', function() {
       registry,
     });
 
-    expect(pluginsCalled).to.deep.equal(['foo', 'bar']);
+    assert.deepEqual(pluginsCalled, ['foo', 'bar']);
   });
 
   it('passes the previously returned value into the next plugin', function() {
@@ -56,7 +55,7 @@ describe('preprocessJs', function() {
       registry,
     });
 
-    expect(treeValues).to.deep.equal(['app', 'foo']);
-    expect(output).to.equal('bar');
+    assert.deepEqual(treeValues, ['app', 'foo']);
+    assert.equal(output, 'bar');
   });
 });

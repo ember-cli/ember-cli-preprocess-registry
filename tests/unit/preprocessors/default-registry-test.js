@@ -1,8 +1,7 @@
-'use strict';
-
-const expect = require('chai').expect;
-const p = require('../../../preprocessors');
-const Registry = require('../../../');
+import assert from 'node:assert/strict';
+import { describe, it, beforeEach } from 'node:test';
+import { defaultRegistry } from '../../../preprocessors.js';
+import Registry from '../../../index.js';
 
 describe('defaultRegistry', function() {
   let fakeApp;
@@ -13,8 +12,8 @@ describe('defaultRegistry', function() {
   });
 
   it('creates a new Registry instance', function() {
-    let registry = p.defaultRegistry(fakeApp);
+    let registry = defaultRegistry(fakeApp);
 
-    expect(registry).to.an.instanceof(Registry);
+    assert.ok(registry instanceof Registry);
   });
 });
